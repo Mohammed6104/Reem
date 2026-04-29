@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reem Automotives – Accident Car Restoration</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --red: #cc0000;
+    --red-bright: #e00000;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --gray: #2a2a2a;
+    --silver: #9a9a9a;
+    --light: #f0f0f0;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--light); font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 72px;
+    background: rgba(10,10,10,0.93);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(204,0,0,0.25);
+  }
+  .nav-logo img { height: 48px; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+    font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--silver); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    background: var(--red); color: var(--white) !important;
+    padding: 10px 22px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .nav-cta:hover { background: var(--red-bright) !important; }
+
+  /* HERO */
+  #home {
+    height: 100vh; position: relative;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(110deg, rgba(10,10,10,0.97) 38%, rgba(180,0,0,0.10) 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(204,0,0,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(204,0,0,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 65% 50%, black 20%, transparent 100%);
+  }
+  /* Cracked / damage texture overlay */
+  .hero-cracks {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cpath d='M200 10 L210 80 L260 100 L230 160 L280 200 L220 210 L250 290 L190 270 L170 340 L150 260 L100 280 L130 200 L80 180 L140 150 L110 80 L170 100 Z' stroke='white' stroke-width='1.5' fill='none'/%3E%3Cpath d='M50 50 L70 120 L40 160 L90 170 L60 240' stroke='white' stroke-width='1' fill='none'/%3E%3Cpath d='M300 80 L320 130 L290 180 L340 200' stroke='white' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 80px; max-width: 780px; }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 2px; background: var(--red); }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(58px, 8.5vw, 112px);
+    line-height: 0.9; color: var(--white); letter-spacing: 2px; margin-bottom: 28px;
+  }
+  .hero-title span { color: var(--red); }
+  .hero-title .small-line {
+    font-size: clamp(28px, 4vw, 52px);
+    color: var(--silver); display: block; letter-spacing: 8px;
+  }
+  .hero-sub {
+    font-size: 18px; font-weight: 300; color: var(--silver);
+    line-height: 1.7; margin-bottom: 48px; max-width: 520px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; background: var(--red); color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 15px; letter-spacing: 3px; text-transform: uppercase;
+    text-decoration: none; padding: 16px 40px;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: background 0.2s, transform 0.2s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--red-bright); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block; border: 1.5px solid rgba(255,255,255,0.2); color: var(--light);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+    font-size: 15px; letter-spacing: 3px; text-transform: uppercase;
+    text-decoration: none; padding: 16px 40px;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 80px;
+    display: flex; gap: 48px; z-index: 2;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: var(--white); line-height: 1; }
+  .stat-num span { color: var(--red); }
+  .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--silver); margin-top: 4px; }
+  .hero-line { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--red), transparent); }
+
+  /* SECTION BASE */
+  section { padding: 100px 80px; }
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 12px;
+    letter-spacing: 5px; text-transform: uppercase; color: var(--red);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--red); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 62px); letter-spacing: 2px;
+    color: var(--white); line-height: 1; margin-bottom: 20px;
+  }
+  .section-sub { font-size: 16px; font-weight: 300; color: var(--silver); line-height: 1.8; max-width: 560px; }
+
+  /* PROCESS — before/after style */
+  #process { background: var(--dark2); }
+  .process-steps {
+    margin-top: 60px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute;
+    top: 44px; left: 10%; right: 10%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    z-index: 0;
+  }
+  .step {
+    background: var(--dark3); padding: 40px 28px 32px;
+    position: relative; z-index: 1;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .step:hover { border-color: var(--red); transform: translateY(-4px); }
+  .step-num {
+    width: 52px; height: 52px; background: var(--red);
+    font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    margin-bottom: 24px;
+  }
+  .step h3 {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 18px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 10px;
+  }
+  .step p { font-size: 14px; color: var(--silver); line-height: 1.7; }
+
+  /* SERVICES */
+  #services { background: var(--dark); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .service-card {
+    background: var(--dark3); padding: 40px 32px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s; cursor: default;
+  }
+  .service-card:hover { border-color: var(--red); background: var(--gray); transform: translateY(-4px); }
+  .service-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 20px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .service-card p { font-size: 14px; color: var(--silver); line-height: 1.7; }
+
+  /* WHY US */
+  #why { background: var(--dark2); }
+  .why-grid { margin-top: 60px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+  .why-card {
+    background: var(--dark3); padding: 36px 32px;
+    display: flex; gap: 20px; align-items: flex-start;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .why-card:hover { border-color: var(--red); background: var(--gray); }
+  .why-icon {
+    width: 52px; height: 52px; background: rgba(204,0,0,0.12);
+    border: 1px solid rgba(204,0,0,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .why-card h4 {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 17px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 6px;
+  }
+  .why-card p { font-size: 14px; color: var(--silver); line-height: 1.6; }
+
+  /* BEFORE / AFTER SHOWCASE */
+  #showcase { background: var(--dark); }
+  .showcase-wrap {
+    margin-top: 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  }
+  .ba-card {
+    background: var(--dark3); padding: 0; overflow: hidden; position: relative;
+  }
+  .ba-label {
+    position: absolute; top: 16px; left: 16px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 18px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    z-index: 2;
+  }
+  .ba-label.before { background: rgba(204,0,0,0.9); color: var(--white); }
+  .ba-label.after  { background: rgba(0,180,80,0.9);  color: var(--white); }
+  .ba-visual {
+    height: 260px; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--silver);
+  }
+  .ba-visual .big-icon { font-size: 52px; }
+  .ba-before-bg {
+    background: repeating-linear-gradient(
+      45deg, #111, #111 8px, #161616 8px, #161616 16px
+    );
+  }
+  .ba-after-bg {
+    background: repeating-linear-gradient(
+      -45deg, #0d1a0d, #0d1a0d 8px, #0f1f0f 8px, #0f1f0f 16px
+    );
+  }
+  .ba-info { padding: 24px 28px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .ba-info h4 {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 17px; letter-spacing: 1px; text-transform: uppercase; color: var(--white); margin-bottom: 6px;
+  }
+  .ba-info p { font-size: 13px; color: var(--silver); line-height: 1.6; }
+
+  /* CONTACT */
+  #contact { background: var(--dark2); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-details { margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .ci-icon {
+    width: 48px; height: 48px; background: rgba(204,0,0,0.1);
+    border: 1px solid rgba(204,0,0,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .ci-text label { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+  .ci-text span { font-size: 15px; color: var(--light); font-weight: 500; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--silver); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--dark3); border: 1px solid rgba(255,255,255,0.08);
+    color: var(--light); font-family: 'Barlow', sans-serif;
+    font-size: 14px; padding: 14px 18px; outline: none;
+    transition: border-color 0.2s; resize: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--red); }
+  .form-group select option { background: var(--dark3); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 40px 80px; display: flex; align-items: center; justify-content: space-between;
+  }
+  footer img { height: 40px; }
+  .footer-copy { font-size: 13px; color: var(--silver); letter-spacing: 1px; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: var(--silver); text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--red); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-title    { animation: fadeUp 0.6s 0.15s ease both; }
+  .hero-sub      { animation: fadeUp 0.6s 0.3s  ease both; }
+  .hero-btns     { animation: fadeUp 0.6s 0.45s ease both; }
+  .hero-stats    { animation: fadeUp 0.6s 0.6s  ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero-content { padding: 0 24px; }
+    .hero-stats { right: 24px; gap: 24px; }
+    .services-grid, .process-steps, .why-grid, .showcase-wrap { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    #contact { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; gap: 16px; align-items: flex-start; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="/mnt/user-data/uploads/1000042729.jpg" alt="Reem Automotives" />
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#process">Our Process</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#showcase">Results</a></li>
+    <li><a href="#contact" class="nav-cta">Free Assessment</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-cracks"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Accident Car Restoration Specialists</div>
+    <h1 class="hero-title">
+      WE BRING<br/><span>DAMAGED</span><br/>
+      <span class="small-line">CARS BACK TO LIFE</span>
+    </h1>
+    <p class="hero-sub">From minor dents to major collision damage — Reem Automotives fully restores accident-damaged vehicles to their original condition. Structural, mechanical, and cosmetic repairs under one roof.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get Free Assessment</a>
+      <a href="#process" class="btn-outline">See How It Works</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">10<span>+</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2K<span>+</span></div>
+      <div class="stat-label">Cars Restored</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Satisfaction</div>
+    </div>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-tag">How We Work</div>
+  <h2 class="section-title">OUR RESTORATION PROCESS</h2>
+  <p class="section-sub">Every accident vehicle goes through our proven 4-step restoration process — transparent, thorough, and built to return your car to pre-accident condition.</p>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Damage Assessment</h3>
+      <p>Full inspection of structural, mechanical, and cosmetic damage. We document everything and provide a detailed repair report.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Structural Repair</h3>
+      <p>Frame straightening, chassis alignment, and body panel restoration using precision equipment to manufacturer specifications.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Mechanical & Electrical</h3>
+      <p>Engine, suspension, airbag systems, and all electronics are inspected, repaired, or replaced to factory standards.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Paint & Finishing</h3>
+      <p>Colour-matched repainting, polishing, and final quality check to ensure your car looks and drives like new.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-tag">What We Repair</div>
+      <h2 class="section-title">RESTORATION SERVICES</h2>
+    </div>
+    <a href="#contact" class="btn-primary">Get a Quote</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🚗💥</span>
+      <h3>Collision Repair</h3>
+      <p>Front, rear, and side collision damage fully repaired — bumpers, panels, doors, bonnets, and quarter panels restored.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔩</span>
+      <h3>Frame & Chassis</h3>
+      <p>Bent or twisted chassis straightened with computerised frame-pulling equipment to precise factory tolerances.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🪟</span>
+      <h3>Glass Replacement</h3>
+      <p>Windscreen, side windows, and rear glass replaced with OEM-grade parts. ADAS recalibration included where required.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎨</span>
+      <h3>Paint & Bodywork</h3>
+      <p>Computer colour matching, full respray, spot repairs, and dent removal. Showroom finish guaranteed.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛡️</span>
+      <h3>Airbag & Safety Systems</h3>
+      <p>Airbag replacement, SRS module reset, seatbelt pretensioners, and all crash safety systems fully restored.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚙️</span>
+      <h3>Mechanical Restoration</h3>
+      <p>Engine, gearbox, suspension, steering, and drivetrain assessed and repaired after impact damage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-tag">Why Choose Us</div>
+  <h2 class="section-title">THE REEM DIFFERENCE</h2>
+  <p class="section-sub">We don't just fix cars — we restore confidence. Here's why customers across the region trust Reem Automotives with their accident repairs.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <div>
+        <h4>Insurance Approved</h4>
+        <p>We work directly with all major insurance companies, handling all paperwork so you don't have to.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📋</div>
+      <div>
+        <h4>Transparent Reporting</h4>
+        <p>Full written damage report and itemised quote before any work begins — no hidden surprises.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔬</div>
+      <div>
+        <h4>Computerised Diagnostics</h4>
+        <p>State-of-the-art scanning tools detect hidden damage that visual inspection alone can miss.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✅</div>
+      <div>
+        <h4>Workmanship Guarantee</h4>
+        <p>Every restoration carries our quality guarantee. If it's not right, we fix it — simple as that.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <div>
+        <h4>Recovery & Towing</h4>
+        <p>We can arrange vehicle recovery from the accident site directly to our workshop.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⏱️</div>
+      <div>
+        <h4>Fast Turnaround</h4>
+        <p>We understand you need your car back quickly. We work efficiently without cutting corners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER SHOWCASE -->
+<section id="showcase">
+  <div class="section-tag">Our Results</div>
+  <h2 class="section-title">BEFORE & AFTER</h2>
+  <p class="section-sub">The proof is in the results. Every car that leaves our workshop looks — and drives — as good as it did before the accident.</p>
+  <div class="showcase-wrap">
+    <div class="ba-card">
+      <div class="ba-label before">Before</div>
+      <div class="ba-visual ba-before-bg">
+        <span class="big-icon">🚗</span>
+        <span>Accident Damage</span>
+      </div>
+      <div class="ba-info">
+        <h4>Front-End Collision</h4>
+        <p>Crumpled bonnet, damaged radiator support, broken headlights, deployed airbags, and bent chassis rail.</p>
+      </div>
+    </div>
+    <div class="ba-card">
+      <div class="ba-label after">After</div>
+      <div class="ba-visual ba-after-bg">
+        <span class="big-icon">✨</span>
+        <span>Fully Restored</span>
+      </div>
+      <div class="ba-info">
+        <h4>Like Factory New</h4>
+        <p>Frame straightened, all panels replaced, airbags reset, colour-matched paint — zero trace of damage.</p>
+      </div>
+    </div>
+    <div class="ba-card">
+      <div class="ba-label before">Before</div>
+      <div class="ba-visual ba-before-bg">
+        <span class="big-icon">🚙</span>
+        <span>Side Impact Damage</span>
+      </div>
+      <div class="ba-info">
+        <h4>Side Impact</h4>
+        <p>Crushed doors, damaged sill, broken side mirrors, shattered windows, and structural deformation.</p>
+      </div>
+    </div>
+    <div class="ba-card">
+      <div class="ba-label after">After</div>
+      <div class="ba-visual ba-after-bg">
+        <span class="big-icon">🌟</span>
+        <span>Fully Restored</span>
+      </div>
+      <div class="ba-info">
+        <h4>Perfect Finish</h4>
+        <p>New doors, glass, sills, and full respray. Structural integrity fully verified by post-repair inspection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <div class="section-tag">Free Assessment</div>
+    <h2 class="section-title">BRING YOUR CAR IN</h2>
+    <p class="section-sub">Had an accident? Don't panic. Bring your car to Reem Automotives for a free damage assessment. We'll handle everything from there.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div class="ci-text">
+          <label>Workshop Location</label>
+          <span>Your Workshop Address, City</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div class="ci-text">
+          <label>Call / WhatsApp</label>
+          <span>+000 000 0000</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">⏰</div>
+        <div class="ci-text">
+          <label>Working Hours</label>
+          <span>Sat – Thu: 8:00 AM – 7:00 PM</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div class="ci-text">
+          <label>Email</label>
+          <span>info@reemautomotives.com</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🚚</div>
+        <div class="ci-text">
+          <label>Recovery Service</label>
+          <span>Available — just call us</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="John" />
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Doe" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone / WhatsApp</label>
+      <input type="tel" placeholder="+000 000 0000" />
+    </div>
+    <div class="form-group">
+      <label>Car Make, Model & Year</label>
+      <input type="text" placeholder="e.g. Toyota Camry 2022" />
+    </div>
+    <div class="form-group">
+      <label>Type of Damage</label>
+      <select>
+        <option value="">Select damage type...</option>
+        <option>Front-End Collision</option>
+        <option>Rear-End Collision</option>
+        <option>Side Impact</option>
+        <option>Rollover</option>
+        <option>Multiple Impact / Total Loss Assessment</option>
+        <option>Flood / Fire Damage</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Insurance Company (if applicable)</label>
+      <input type="text" placeholder="e.g. AXA, Allianz, Self-pay" />
+    </div>
+    <div class="form-group">
+      <label>Describe the Damage</label>
+      <textarea rows="4" placeholder="Tell us what happened and describe the visible damage..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="alert('Thank you! Our team will contact you within 24 hours for your free assessment.')">
+      Request Free Assessment
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="/mnt/user-data/uploads/1000042729.jpg" alt="Reem Automotives" />
+  <div class="footer-copy">© 2026 Reem Automotives. Accident Restoration Specialists.</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#process">Process</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
